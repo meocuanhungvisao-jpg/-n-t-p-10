@@ -1,0 +1,6 @@
+{
+  "name": "Ôn Tập Chuyên 10",
+  "description": "Ứng dụng ôn bài và luyện đề thi Online Chuyên lớp 10 vui nhộn phong cách meme cho tổ hợp Toán học, Lý, Hóa, Sinh, Tin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

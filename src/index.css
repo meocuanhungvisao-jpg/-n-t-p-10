@@ -1,0 +1,412 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Baloo 2", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-parchment: #fbf5e4;
+  --bg-card: #fffdf7;
+  --ink-espresso: #2c1a11;
+  --ink-muted: #6c5749;
+  --accent-sun: #fcd559;
+  --accent-sun-deep: #f2b729;
+  --border-warm: #e8dcc0;
+}
+
+html.dark {
+  --bg-parchment: #15110d;
+  --bg-card: #211a14;
+  --ink-espresso: #f5ede0;
+  --ink-muted: #c2b29a;
+  --accent-sun: #fcd559;
+  --accent-sun-deep: #f2b729;
+  --border-warm: #3f3226;
+}
+
+html,
+body {
+  background-color: var(--bg-parchment);
+  color: var(--ink-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-sunburst {
+  background:
+    radial-gradient(circle at 50% 85%, rgba(255, 250, 232, 0.96) 0%, rgba(255, 250, 232, 0) 62%),
+    repeating-conic-gradient(
+      from -18deg at 50% 92%,
+      #fce293 0deg 14deg,
+      #fdedbb 14deg 28deg
+    );
+}
+
+html.dark .hero-sunburst {
+  background:
+    radial-gradient(circle at 50% 85%, rgba(46, 36, 26, 0.92) 0%, rgba(28, 22, 16, 0) 65%),
+    repeating-conic-gradient(
+      from -18deg at 50% 92%,
+      #2b2117 0deg 14deg,
+      #201811 14deg 28deg
+    );
+}
+
+.comic-ribbon-shadow {
+  box-shadow: 0 5px 0 rgba(58, 35, 24, 0.14);
+}
+
+html.dark .comic-ribbon-shadow {
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+}
+
+.comic-card-shadow {
+  box-shadow: 0 3px 12px rgba(94, 66, 36, 0.07);
+}
+
+html.dark .comic-card-shadow {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   WARM ESPRESSO DARK MODE — COHESIVE GLOBAL PALETTE MAP
+   Preserves crisp yellow/emerald/blue buttons & vivid meme images
+   ========================================================= */
+
+/* Base canvas & card surfaces */
+html.dark .bg-\[\#FBF5E4\] {
+  background-color: #15110d;
+}
+html.dark .bg-\[\#FFFDF7\],
+html.dark .bg-\[\#FFFDF8\] {
+  background-color: #211a14;
+}
+html.dark .bg-\[\#FFFDF7\]\/90 {
+  background-color: rgba(33, 26, 20, 0.92);
+}
+html.dark .bg-\[\#FFFDF7\]\/95,
+html.dark .bg-\[\#FFFDF8\]\/95 {
+  background-color: rgba(33, 26, 20, 0.95);
+}
+html.dark .bg-white {
+  background-color: #2a211a;
+}
+html.dark .bg-\[\#FAF6EC\],
+html.dark .bg-\[\#FAF5E6\],
+html.dark .bg-\[\#FAF4E1\],
+html.dark .bg-\[\#FAF2DC\],
+html.dark .bg-\[\#FAF1D6\],
+html.dark .bg-\[\#F5EDD6\],
+html.dark .bg-\[\#EFE6CE\],
+html.dark .bg-\[\#FEF9E7\] {
+  background-color: #2f251d;
+}
+html.dark .bg-\[\#FAF4E1\]\/60 {
+  background-color: rgba(47, 37, 29, 0.55);
+}
+
+/* Soft semantic tinted cards (Emerald / Blue / Amber / Violet / Red) */
+html.dark .bg-\[\#ECFDF5\],
+html.dark .bg-\[\#F0FDF4\],
+html.dark .bg-\[\#EEFBF0\] {
+  background-color: #13281d;
+}
+html.dark .bg-\[\#DCFCE7\] {
+  background-color: #163626;
+}
+html.dark .bg-\[\#EFF6FF\],
+html.dark .bg-\[\#EBF4FF\],
+html.dark .bg-\[\#EEF4FF\] {
+  background-color: #162238;
+}
+html.dark .bg-\[\#DBEAFE\] {
+  background-color: #1c2f4f;
+}
+html.dark .bg-\[\#FFFBEB\],
+html.dark .bg-\[\#FEF3C7\] {
+  background-color: #2e2412;
+}
+html.dark .bg-\[\#F5F3FF\],
+html.dark .bg-\[\#F3E8FF\],
+html.dark .bg-\[\#F3EBFF\],
+html.dark .bg-\[\#EDE9FE\] {
+  background-color: #231b36;
+}
+html.dark .bg-\[\#FEF2F2\],
+html.dark .bg-\[\#FEE2E2\] {
+  background-color: #36191a;
+}
+
+/* Keep active dark pill button distinct in dark mode */
+html.dark .bg-\[\#3A2318\] {
+  background-color: #fcd559;
+  color: #2c1a11;
+}
+html.dark .bg-\[\#3A2318\].text-white,
+html.dark .bg-\[\#3A2318\] .text-white {
+  color: #2c1a11;
+}
+html.dark .hover\:bg-\[\#2C1A11\]:hover {
+  background-color: #f7c63c;
+}
+
+/* Warm amber mobile active nav chip stays vivid */
+html.dark .bg-\[\#FDE28A\] {
+  background-color: #fcd559;
+  color: #2c1a11;
+}
+
+/* Hover surface transitions */
+html.dark .hover\:bg-\[\#FAF1D6\]:hover,
+html.dark .hover\:bg-\[\#FAF5E6\]:hover,
+html.dark .hover\:bg-\[\#FAF6EC\]:hover,
+html.dark .hover\:bg-\[\#EADBB5\]:hover {
+  background-color: #3a2e23;
+}
+html.dark .hover\:bg-\[\#DCFCE7\]:hover {
+  background-color: #1a402d;
+}
+html.dark .hover\:bg-\[\#FEE2E2\]:hover {
+  background-color: #462021;
+}
+html.dark .hover\:bg-\[\#FDE68A\]:hover {
+  background-color: #4d3b15;
+}
+
+/* Soft pastel gradient banners converted to rich dark gradients */
+html.dark .bg-gradient-to-br,
+html.dark .bg-gradient-to-r {
+  --tw-gradient-from-position: 0%;
+  --tw-gradient-to-position: 100%;
+}
+html.dark .from-\[\#F0FDF4\],
+html.dark .from-\[\#ECFDF5\] {
+  --tw-gradient-from: #13281d var(--tw-gradient-from-position);
+}
+html.dark .to-\[\#DCFCE7\] {
+  --tw-gradient-to: #163325 var(--tw-gradient-to-position);
+}
+html.dark .from-\[\#EBF4FF\],
+html.dark .from-\[\#EEF4FF\] {
+  --tw-gradient-from: #162238 var(--tw-gradient-from-position);
+}
+html.dark .to-\[\#F7F9FF\] {
+  --tw-gradient-to: #1c2840 var(--tw-gradient-to-position);
+}
+html.dark .from-\[\#FFF5EA\],
+html.dark .from-\[\#FDF4D7\],
+html.dark .from-\[\#FDF1C6\] {
+  --tw-gradient-from: #2d2116 var(--tw-gradient-from-position);
+}
+html.dark .from-\[\#FFE6E6\] {
+  --tw-gradient-from: #321b1d var(--tw-gradient-from-position);
+}
+html.dark .via-\[\#FAD2D2\] {
+  --tw-gradient-via: #3c2124;
+}
+html.dark .to-\[\#F7C2C3\] {
+  --tw-gradient-to: #33191d var(--tw-gradient-to-position);
+}
+html.dark .from-\[\#F3EBFF\],
+html.dark .from-\[\#F0E8FD\],
+html.dark .from-\[\#DFD1FA\] {
+  --tw-gradient-from: #251b38 var(--tw-gradient-from-position);
+}
+html.dark .via-\[\#E9DCFC\],
+html.dark .via-\[\#EDE5FD\],
+html.dark .via-\[\#DFCEF9\] {
+  --tw-gradient-via: #2d2144;
+}
+html.dark .to-\[\#DFCEF9\],
+html.dark .to-\[\#E6DAFB\],
+html.dark .to-\[\#D1BAFA\],
+html.dark .to-\[\#EDE9FE\] {
+  --tw-gradient-to: #221933 var(--tw-gradient-to-position);
+}
+html.dark .via-\[\#FFFDF7\],
+html.dark .via-\[\#FFF9E8\],
+html.dark .via-\[\#FFF8E1\] {
+  --tw-gradient-via: #211a14;
+}
+html.dark .to-\[\#FEF3C7\],
+html.dark .to-\[\#FDF4D7\],
+html.dark .to-\[\#FDF1C6\] {
+  --tw-gradient-to: #2e2412 var(--tw-gradient-to-position);
+}
+
+/* Warm borders */
+html.dark .border-\[\#E8DEC3\],
+html.dark .border-\[\#E6DAC0\],
+html.dark .border-\[\#E5D8B8\],
+html.dark .border-\[\#E4D7B7\],
+html.dark .border-\[\#EFE6CE\],
+html.dark .border-\[\#EAE0C5\],
+html.dark .border-\[\#DECFA9\],
+html.dark .border-\[\#D8CBA8\],
+html.dark .border-\[\#E0D2AF\],
+html.dark .border-\[\#EFE0B4\],
+html.dark .border-\[\#C6E4C7\] {
+  border-color: #423529;
+}
+html.dark .border-\[\#3A2318\] {
+  border-color: #8f724f;
+}
+html.dark .border-\[\#BBF7D0\],
+html.dark .border-\[\#A7F3D0\],
+html.dark .border-\[\#86EFAC\] {
+  border-color: #245c40;
+}
+html.dark .border-\[\#BFDBFE\],
+html.dark .border-\[\#93C5FD\],
+html.dark .border-\[\#A9CBFA\] {
+  border-color: #2b4d82;
+}
+html.dark .border-\[\#FDE68A\],
+html.dark .border-\[\#FCD34D\] {
+  border-color: #6b4e16;
+}
+html.dark .border-\[\#DDD6FE\],
+html.dark .border-\[\#CBB5F2\] {
+  border-color: #4a3573;
+}
+html.dark .border-\[\#FCA5A5\] {
+  border-color: #7d2e2e;
+}
+
+/* Primary & secondary ink */
+html.dark .text-\[\#2C1A11\],
+html.dark .text-\[\#3A2318\] {
+  color: #f6efe2;
+}
+html.dark .text-\[\#4E3B2F\],
+html.dark .text-\[\#4D3423\],
+html.dark .text-\[\#5B483C\],
+html.dark .text-\[\#334155\],
+html.dark .text-\[\#493D63\] {
+  color: #d6c8b2;
+}
+html.dark .text-\[\#6C5749\] {
+  color: #b7a58d;
+}
+
+/* Keep crisp dark text on bright golden buttons & badges */
+html.dark .bg-\[\#FCD559\],
+html.dark .bg-\[\#FCD559\] span,
+html.dark .bg-\[\#FCD559\].text-\[\#2C1A11\],
+html.dark .bg-\[\#F7C63C\],
+html.dark .bg-gradient-to-r.from-\[\#FDE16D\],
+html.dark .bg-gradient-to-r.from-\[\#FFE57F\],
+html.dark .bg-gradient-to-r.from-\[\#FDE16D\] .text-\[\#2C1A11\],
+html.dark .bg-gradient-to-r.from-\[\#FFE57F\] .text-\[\#2C1A11\],
+html.dark .bg-gradient-to-r.from-\[\#FDE16D\] .text-\[\#4E3B2F\],
+html.dark .bg-gradient-to-r.from-\[\#FFE57F\] .text-\[\#4E3B2F\],
+html.dark .bg-gradient-to-r.from-\[\#FDE16D\] .text-\[\#5B483C\],
+html.dark .bg-gradient-to-r.from-\[\#FFE57F\] .text-\[\#5B483C\] {
+  color: #2c1a11;
+}
+
+/* Brighten semantic accent text for WCAG readability on dark cards */
+html.dark .text-\[\#14532D\],
+html.dark .text-\[\#166534\],
+html.dark .text-\[\#15803D\] {
+  color: #6ee7a8;
+}
+html.dark .bg-\[\#15803D\],
+html.dark .bg-\[\#15803D\] span {
+  color: #ffffff;
+}
+html.dark .text-\[\#1E3A8A\],
+html.dark .text-\[\#1E40AF\],
+html.dark .text-\[\#1D4ED8\] {
+  color: #93c5fd;
+}
+html.dark .bg-\[\#1D4ED8\],
+html.dark .bg-\[\#1D4ED8\] span {
+  color: #ffffff;
+}
+html.dark .text-\[\#78350F\],
+html.dark .text-\[\#92400E\],
+html.dark .text-\[\#B45309\],
+html.dark .text-\[\#9A5B04\] {
+  color: #fcd34d;
+}
+html.dark .text-\[\#4C1D95\],
+html.dark .text-\[\#5B21B6\],
+html.dark .text-\[\#6D28D9\] {
+  color: #c4b5fd;
+}
+html.dark .text-\[\#7F1D1D\],
+html.dark .text-\[\#991B1B\],
+html.dark .text-\[\#B91C1C\],
+html.dark .text-\[\#DC2626\] {
+  color: #fca5a5;
+}
+html.dark .bg-\[\#DC2626\],
+html.dark .bg-\[\#DC2626\] span {
+  color: #ffffff;
+}
+html.dark .text-\[\#C2410C\],
+html.dark .text-\[\#EA580C\] {
+  color: #fdba74;
+}
+
+/* Form inputs & textareas in dark mode */
+html.dark input:not([type="checkbox"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
+  background-color: #18130e;
+  color: #f6efe2;
+  border-color: #4a3b2e;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8c7b67;
+}
+
+/* Hover text tweaks */
+html.dark .hover\:text-\[\#2C1A11\]:hover {
+  color: #ffffff;
+}
+
+/* Keep SVG diagrams clean and readable on light-backed inner SVG cards */
+html.dark .my-2 svg {
+  filter: none;
+}
+html.dark .my-2.rounded-2xl.bg-\[\#FAF6EC\] {
+  background-color: #f4efe3;
+}
+html.dark .my-2.rounded-2xl.bg-\[\#FAF6EC\] span,
+html.dark .my-2.rounded-2xl.bg-\[\#FAF6EC\] p,
+html.dark .my-2.rounded-2xl.bg-\[\#FAF6EC\] .text-\[\#2C1A11\],
+html.dark .my-2.rounded-2xl.bg-\[\#FAF6EC\] .text-\[\#6C5749\],
+html.dark .my-2.rounded-2xl.bg-\[\#FAF6EC\] .text-\[\#4E3B2F\] {
+  color: #2c1a11;
+}
+
+/* Subject icon pastel card inline styles: keep meme contrast pleasant */
+html.dark button[style*="background-color"] .font-display,
+html.dark div[style*="background-color"] .font-display {
+  color: #2c1a11;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
